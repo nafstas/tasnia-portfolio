@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyan:   #26FFA0;
+  --violet: #46237A;
+  --purple: #6F41C2;
+  --ink:    #0C0A14;
+  --cream:  #F7F5F2;
+  --white:  #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #FFFFFF;
+  color: #0C0A14;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #fff; }
+::-webkit-scrollbar-thumb { background: var(--cyan); }
+::selection { background: rgba(38,255,160,0.35); color: #0C0A14; }
+
+/* ── Dot grid ── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(70,35,122,0.1) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* ── Section label ── */
+.section-label {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  color: var(--violet); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.section-label::before {
+  content: ''; display: block;
+  width: 32px; height: 3px;
+  background: var(--cyan); border-radius: 2px; flex-shrink: 0;
+}
+
+/* ── Btn clip ── */
+.btn-clip { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+
+/* ── Tag ── */
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 5px 13px;
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600;
+  border: 2px solid rgba(70,35,122,0.2);
+  color: var(--violet); background: rgba(70,35,122,0.05);
+  transition: all 0.2s ease;
+}
+.tag:hover { background: var(--violet); color: white; border-color: var(--violet); }
+
+/* ── Card hover ── */
+.card-hover {
+  transition: transform 0.32s cubic-bezier(.22,.68,0,1.2), box-shadow 0.32s ease, border-color 0.2s ease;
+}
+.card-hover:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(70,35,122,0.13); }
+
+/* ── Cyan bar ── */
+.cyan-bar {
+  height: 3px; background: var(--cyan);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.group:hover .cyan-bar { transform: scaleX(1); }
+
+/* ═══════════════════════════════════
+   HOMEPAGE HERO ANIMATIONS
+═══════════════════════════════════ */
+
+/* Custom cursor */
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--cyan);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 2px solid rgba(38,255,160,0.5);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
+}
+
+/* Hero section */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  background: #0C0A14;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Floating particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%   { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(var(--drift-x)) scale(1); opacity: 0; }
+}
+
+/* Name reveal */
+@keyframes nameReveal {
+  0%   { clip-path: inset(0 100% 0 0); opacity: 0; }
+  100% { clip-path: inset(0 0% 0 0); opacity: 1; }
+}
+.name-reveal { animation: nameReveal 1.2s cubic-bezier(.77,0,.175,1) forwards; }
+.name-reveal-2 { animation: nameReveal 1.2s cubic-bezier(.77,0,.175,1) 0.3s forwards; opacity: 0; }
+.name-reveal-3 { animation: nameReveal 1.2s cubic-bezier(.77,0,.175,1) 0.6s forwards; opacity: 0; }
+
+/* Greeting fade */
+@keyframes greetFade {
+  0%   { opacity: 0; transform: translateY(20px) skewY(2deg); }
+  100% { opacity: 1; transform: translateY(0) skewY(0); }
+}
+.greet-anim { animation: greetFade 0.8s cubic-bezier(.22,.68,0,1.2) forwards; }
+.greet-anim-2 { animation: greetFade 0.8s cubic-bezier(.22,.68,0,1.2) 0.2s both; }
+.greet-anim-3 { animation: greetFade 0.8s cubic-bezier(.22,.68,0,1.2) 1.8s both; }
+
+/* Floating image cards */
+@keyframes floatA {
+  0%,100% { transform: translateY(0px) rotate(-2deg); }
+  50%      { transform: translateY(-16px) rotate(-1deg); }
+}
+@keyframes floatB {
+  0%,100% { transform: translateY(0px) rotate(2deg); }
+  50%      { transform: translateY(-10px) rotate(3deg); }
+}
+@keyframes floatC {
+  0%,100% { transform: translateY(-8px) rotate(-1deg); }
+  50%      { transform: translateY(8px) rotate(1deg); }
+}
+.float-a { animation: floatA 6s ease-in-out infinite; }
+.float-b { animation: floatB 7s ease-in-out infinite 1s; }
+.float-c { animation: floatC 8s ease-in-out infinite 2s; }
+
+/* Image entrance */
+@keyframes imgEntrance {
+  0%   { opacity: 0; transform: scale(0.8) translateY(40px) rotate(5deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(var(--rot, 0deg)); }
+}
+.img-enter { animation: imgEntrance 1s cubic-bezier(.22,.68,0,1.2) var(--delay, 0s) both; }
+
+/* Scroll indicator */
+@keyframes scrollBounce {
+  0%,100% { transform: translateY(0); opacity: 1; }
+  50%      { transform: translateY(10px); opacity: 0.4; }
+}
+.scroll-bounce { animation: scrollBounce 2s ease-in-out infinite; }
+
+/* Glitch text effect */
+@keyframes glitch1 {
+  0%,95%,100% { transform: translate(0); }
+  96%          { transform: translate(-3px, 1px); }
+  97%          { transform: translate(3px, -1px); }
+  98%          { transform: translate(-2px, 2px); }
+  99%          { transform: translate(2px, -2px); }
+}
+.glitch { animation: glitch1 8s ease-in-out infinite; position: relative; }
+
+/* Scan line */
+@keyframes scanLine {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+.scan-line {
+  position: absolute; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(38,255,160,0.4), transparent);
+  animation: scanLine 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Page transitions for inner pages */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-up { animation: fadeUp 0.7s cubic-bezier(.22,.68,0,1.2) both; }
+
+/* Magnetic button */
+.mag-btn { transition: transform 0.3s cubic-bezier(.22,.68,0,1.2); }
