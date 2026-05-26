@@ -6,17 +6,17 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import dynamic from 'next/dynamic'
 
 const HeroParticles = dynamic(() => import('@/components/sections/HeroParticles'), { ssr: false })
-const HeroCursor    = dynamic(() => import('@/components/sections/HeroCursor'),    { ssr: false })
+const HeroCursor = dynamic(() => import('@/components/sections/HeroCursor'), { ssr: false })
 
 const photos = [
-  { src: '/images/slide4.jpeg',  rot: '-3deg', delay: '0.8s',  label: 'eNNOVATORS 2nd Runner-Up' },
-  { src: '/images/tasnia.jpeg',  rot:  '0deg', delay: '1.0s',  label: 'Tasnia Nafs · IUT EEE' },
-  { src: '/images/slide2.jpg',   rot:  '2deg', delay: '1.2s',  label: 'IEEE RAS Vice Chair' },
-  { src: '/images/slide3.jpg',   rot: '-2deg', delay: '1.4s',  label: 'Project Altair Science Lead' },
-  { src: '/images/slide1.jpeg',  rot:  '3deg', delay: '1.6s',  label: 'Tech4Good · Huawei' },
+  { src: '/images/slide4.jpeg', rot: '-3deg', delay: '0.8s', label: 'eNNOVATORS 2nd Runner-Up' },
+  { src: '/images/tasnia.jpeg', rot: '0deg', delay: '1.0s', label: 'Tasnia Nafs · IUT EEE' },
+  { src: '/images/slide2.jpg', rot: '2deg', delay: '1.2s', label: 'IEEE RAS Vice Chair' },
+  { src: '/images/slide3.jpg', rot: '-2deg', delay: '1.4s', label: 'Project Altair Science Lead' },
+  { src: '/images/slide1.jpeg', rot: '3deg', delay: '1.6s', label: 'Tech4Good · Huawei' },
 ]
 
-const floatClass = ['float-a','float-b','float-c','float-a','float-b']
+const floatClass = ['float-a', 'float-b', 'float-c', 'float-a', 'float-b']
 
 // Typewriter hook
 function useTypewriter(words: string[], speed = 80, pause = 2000) {
@@ -199,11 +199,11 @@ export default function HomePage() {
             {photos.map((p, i) => {
               const isActive = i === active
               const positions = [
-                { top: '8%',  left: '2%',   w: 160, h: 200 },
-                { top: '12%', left: '28%',  w: 220, h: 290 },
-                { top: '5%',  right: '2%',  w: 155, h: 195 },
-                { top: '55%', left: '8%',   w: 165, h: 205 },
-                { top: '52%', right: '5%',  w: 158, h: 198 },
+                { top: '8%', left: '2%', w: 160, h: 200 },
+                { top: '12%', left: '28%', w: 220, h: 290 },
+                { top: '5%', right: '2%', w: 155, h: 195 },
+                { top: '55%', left: '8%', w: 165, h: 205 },
+                { top: '52%', right: '5%', w: 158, h: 198 },
               ]
               const pos = positions[i]
 
@@ -218,7 +218,7 @@ export default function HomePage() {
                     '--rot': p.rot,
                     zIndex: isActive ? 20 : 10,
                     transition: 'all 0.5s cubic-bezier(.22,.68,0,1.2)',
-                  } as React.CSSProperties}>
+                  } as unknown as React.CSSProperties}>
 
                   {isActive && (
                     <div className="absolute -inset-2 rounded-sm pointer-events-none"
