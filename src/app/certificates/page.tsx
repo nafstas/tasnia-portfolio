@@ -124,7 +124,7 @@ const categoryColors: Record<string, string> = {
 }
 
 export default function CertificatesPage() {
-  const categories = [...new Set(certificates.map(c => c.category))]
+  const categories = Array.from(new Set(certificates.map(c => c.category)))
 
   return (
     <div className="min-h-screen pt-28 pb-24 bg-white dot-grid">
